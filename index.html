@@ -1,1 +1,308 @@
-test hello world
+<!---- NAVIGATION TOP -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Header Dropdown Navigation</title>
+<style>
+  /* Reset default browser spacing */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  /* Top Navigation Bar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e293b;
+    padding: 0 2rem;
+    height: 64px;
+  }
+
+  .logo {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  /* Main Menu List */
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+  }
+
+  .nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Nav Buttons & Links */
+  .nav-btn {
+    background: none;
+    border: none;
+    color: #f8fafc;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background-color 0.2s;
+  }
+
+  .nav-btn:hover {
+    background-color: #334155;
+  }
+
+  /* Dropdown Menu Container */
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 180px;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 0.5rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.2s ease;
+    z-index: 1000;
+  }
+
+  /* Show Dropdown on Hover or Keyboard Focus */
+  .nav-item:hover .dropdown-menu,
+  .nav-item:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* Dropdown Links */
+  .dropdown-menu a {
+    display: block;
+    padding: 0.6rem 1.2rem;
+    color: #1e293b;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: background-color 0.15s;
+  }
+
+  .dropdown-menu a:hover {
+    background-color: #f1f5f9;
+    color: #2563eb;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="logo">Creative</a>
+
+      <ul class="nav-links">
+        <li class="nav-item">
+          <a href="#" class="nav-btn">Home</a>
+        </li>
+
+        <!-- Dropdown 1 -->
+        <li class="nav-item">
+          <button class="nav-btn">Services ▾</button>
+          <ul class="dropdown-menu">
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">App Development</a></li>
+            <li><a href="#">SEO Optimization</a></li>
+          </ul>
+        </li>
+
+        <!-- Dropdown 2 -->
+        <li class="nav-item">
+          <button class="nav-btn">Resources ▾</button>
+          <ul class="dropdown-menu">
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Tutorials</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="#" class="nav-btn">Contact</a>
+        </li>
+        
+      </ul>
+    </nav>
+  </header>
+
+</body>
+</html>
+
+<!-----------------------------------------------------------------------------
+HOME PAGE BODY CONTENT - SQUARES TO THE STATES
+------------------------------------------------------------------------------>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US States Grid</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #f8fafc;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 2rem;
+  }
+
+  /* Responsive Grid Layout */
+  .states-grid {
+    display: grid;
+    /* Automatically fits as many 140px+ squares as possible per row */
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+
+  /* Individual State Square */
+  .state-card {
+    aspect-ratio: 1 / 1; /* Forces a perfect square */
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Hover & Focus States */
+  .state-card:hover,
+  .state-card:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+
+  /* Optional State Abbreviation Styling */
+  .state-abbr {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #64748b;
+    margin-top: 0.35rem;
+  }
+
+  /* Mobile Adjustments */
+  @media (max-width: 480px) {
+    .states-grid {
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .state-card {
+      font-size: 0.9rem;
+      padding: 0.75rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+    
+
+  <div class="container">
+    <h1>Select a State</h1>
+
+    <div class="states-grid">
+      <a href="/states/alabama.html" class="state-card">Alabama <span class="state-abbr">AL</span></a>
+      <a href="/states/alaska.html" class="state-card">Alaska <span class="state-abbr">AK</span></a>
+      <a href="/states/arizona.html" class="state-card">Arizona <span class="state-abbr">AZ</span></a>
+      <a href="/states/arkansas.html" class="state-card">Arkansas <span class="state-abbr">AR</span></a>
+      <a href="/states/california.html" class="state-card">California <span class="state-abbr">CA</span></a>
+      <a href="/states/colorado.html" class="state-card">Colorado <span class="state-abbr">CO</span></a>
+      <a href="/states/connecticut.html" class="state-card">Connecticut <span class="state-abbr">CT</span></a>
+      <a href="/states/delaware.html" class="state-card">Delaware <span class="state-abbr">DE</span></a>
+      <a href="/states/florida.html" class="state-card">Florida <span class="state-abbr">FL</span></a>
+      <a href="/states/georgia.html" class="state-card">Georgia <span class="state-abbr">GA</span></a>
+      <a href="/states/hawaii.html" class="state-card">Hawaii <span class="state-abbr">HI</span></a>
+      <a href="/states/idaho.html" class="state-card">Idaho <span class="state-abbr">ID</span></a>
+      <a href="/states/illinois.html" class="state-card">Illinois <span class="state-abbr">IL</span></a>
+      <a href="/states/indiana.html" class="state-card">Indiana <span class="state-abbr">IN</span></a>
+      <a href="/states/iowa.html" class="state-card">Iowa <span class="state-abbr">IA</span></a>
+      <a href="/states/kansas.html" class="state-card">Kansas <span class="state-abbr">KS</span></a>
+      <a href="/states/kentucky.html" class="state-card">Kentucky <span class="state-abbr">KY</span></a>
+      <a href="/states/louisiana.html" class="state-card">Louisiana <span class="state-abbr">LA</span></a>
+      <a href="/states/maine.html" class="state-card">Maine <span class="state-abbr">ME</span></a>
+      <a href="/states/maryland.html" class="state-card">Maryland <span class="state-abbr">MD</span></a>
+      <a href="/states/massachusetts.html" class="state-card">Massachusetts <span class="state-abbr">MA</span></a>
+      <a href="/states/michigan.html" class="state-card">Michigan <span class="state-abbr">MI</span></a>
+      <a href="/states/minnesota.html" class="state-card">Minnesota <span class="state-abbr">MN</span></a>
+      <a href="/states/mississippi.html" class="state-card">Mississippi <span class="state-abbr">MS</span></a>
+      <a href="/states/missouri.html" class="state-card">Missouri <span class="state-abbr">MO</span></a>
+      <a href="/states/montana.html" class="state-card">Montana <span class="state-abbr">MT</span></a>
+      <a href="/states/nebraska.html" class="state-card">Nebraska <span class="state-abbr">NE</span></a>
+      <a href="/states/nevada.html" class="state-card">Nevada <span class="state-abbr">NV</span></a>
+      <a href="/states/new-hampshire.html" class="state-card">New Hampshire <span class="state-abbr">NH</span></a>
+      <a href="/states/new-jersey.html" class="state-card">New Jersey <span class="state-abbr">NJ</span></a>
+      <a href="/states/new-mexico.html" class="state-card">New Mexico <span class="state-abbr">NM</span></a>
+      <a href="/states/new-york.html" class="state-card">New York <span class="state-abbr">NY</span></a>
+      <a href="/states/north-carolina.html" class="state-card">North Carolina <span class="state-abbr">NC</span></a>
+      <a href="/states/north-dakota.html" class="state-card">North Dakota <span class="state-abbr">ND</span></a>
+      <a href="/states/ohio.html" class="state-card">Ohio <span class="state-abbr">OH</span></a>
+      <a href="/states/oklahoma.html" class="state-card">Oklahoma <span class="state-abbr">OK</span></a>
+      <a href="/states/oregon.html" class="state-card">Oregon <span class="state-abbr">OR</span></a>
+      <a href="/states/pennsylvania.html" class="state-card">Pennsylvania <span class="state-abbr">PA</span></a>
+      <a href="/states/rhode-island.html" class="state-card">Rhode Island <span class="state-abbr">RI</span></a>
+      <a href="/states/south-carolina.html" class="state-card">South Carolina <span class="state-abbr">SC</span></a>
+      <a href="/states/south-dakota.html" class="state-card">South Dakota <span class="state-abbr">SD</span></a>
+      <a href="/states/tennessee.html" class="state-card">Tennessee <span class="state-abbr">TN</span></a>
+      <a href="/states/texas.html" class="state-card">Texas <span class="state-abbr">TX</span></a>
+      <a href="/states/utah.html" class="state-card">Utah <span class="state-abbr">UT</span></a>
+      <a href="/states/vermont.html" class="state-card">Vermont <span class="state-abbr">VT</span></a>
+      <a href="/states/virginia.html" class="state-card">Virginia <span class="state-abbr">VA</span></a>
+      <a href="/states/washington.html" class="state-card">Washington <span class="state-abbr">WA</span></a>
+      <a href="/states/west-virginia.html" class="state-card">West Virginia <span class="state-abbr">WV</span></a>
+      <a href="/states/wisconsin.html" class="state-card">Wisconsin <span class="state-abbr">WI</span></a>
+      <a href="/states/wyoming.html" class="state-card">Wyoming <span class="state-abbr">WY</span></a>
+    </div>
+  </div>
+
+</body>
+</html>

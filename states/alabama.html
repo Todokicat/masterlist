@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alabama Film Resources</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    padding: 0 2rem;
+    height: 64px;
+}
+
+.logo {
+    color: white;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+}
+
+.nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: #f8fafc;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: .5rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.nav-btn:hover {
+    background: #334155;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 180px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.1);
+    list-style: none;
+    padding: .5rem 0;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1000;
+}
+
+.nav-item:hover .dropdown-menu,
+.nav-item:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: .6rem 1.2rem;
+    color: #1e293b;
+    text-decoration: none;
+    font-size: .9rem;
+}
+
+.dropdown-menu a:hover {
+    background: #f1f5f9;
+    color: #2563eb;
+}
+
+/* PAGE HEADER */
+
+.page-header {
+    background: #e2e8f0;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 2.3rem;
+    margin-bottom: .5rem;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 1rem;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+.section {
+    margin-bottom: 3.5rem;
+}
+
+.section h2 {
+    font-size: 1.6rem;
+    margin-bottom: .5rem;
+}
+
+.section-description {
+    color: #64748b;
+    margin-bottom: 1.5rem;
+    font-size: .95rem;
+}
+
+/* CARD GRID */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #1e293b;
+    transition: border-color .2s, background-color .2s;
+}
+
+.card:hover {
+    border-color: #2563eb;
+    background: #f8fafc;
+}
+
+.card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.card a {
+    color: #2563eb;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+    background: #1e293b;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: .85rem;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .navbar {
+        height: auto;
+        padding: 1rem;
+        flex-direction: column;
+        gap: .75rem;
+    }
+
+    .nav-links {
+        gap: .25rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-btn {
+        font-size: .9rem;
+        padding: .5rem;
+    }
+
+    .page-header {
+        padding: 2.5rem 1rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .container {
+        padding: 2rem 1rem;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+    }
+
+    .card {
+        padding: 1rem;
+        min-height: 130px;
+    }
+}
+
+@media (max-width: 360px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav class="navbar">
+
+    <a href="/" class="logo">Creative</a>
+
+    <ul class="nav-links">
+
+        <li class="nav-item">
+            <a href="/" class="nav-btn">Home</a>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-btn">States ▾</button>
+            <ul class="dropdown-menu">
+                <li><a href="/states/alabama.html">Alabama</a></li>
+                <li><a href="/states/georgia.html">Georgia</a></li>
+                <li><a href="/states/florida.html">Florida</a></li>
+            </ul>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-btn">Resources ▾</button>
+            <ul class="dropdown-menu">
+                <li><a href="#resources">Film Resources</a></li>
+                <li><a href="#events">Film Festivals</a></li>
+                <li><a href="#studios">Production Studios</a></li>
+            </ul>
+        </li>
+
+    </ul>
+</nav>
+</header>
+
+<!-- PAGE HEADER -->
+
+<div class="page-header">
+    <h1>Alabama</h1>
+    <p>Film Resources, Festivals & Production Studios</p>
+</div>
+
+<main class="container">
+
+<!-- RESOURCES -->
+
+<section class="section" id="resources">
+    <h2>Film Resources</h2>
+    <p class="section-description">
+        Organizations and resources supporting Alabama's film industry.
+    </p>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>Alabama Film Office</h3>
+            <a href="http://www.alabamafilm.org/film_festivals.html" target="_blank" rel="noopener">Visit Website →</a>
+        </div>
+
+        <div class="card">
+            <h3>Film Birmingham</h3>
+            <a href="https://www.filmbirmingham.org/" target="_blank" rel="noopener">Visit Website →</a>
+        </div>
+
+        <div class="card">
+            <h3>Alabama Creates</h3>
+            <a href="https://www.alabamacreates.com/about" target="_blank" rel="noopener">Visit Website →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- EVENTS -->
+
+<section class="section" id="events">
+    <h2>Film Festivals & Events</h2>
+    <p class="section-description">
+        Film festivals and events throughout Alabama.
+    </p>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>Mobile Short Film Festival</h3>
+            <a href="https://www.google.com/search?q=Mobile+Short+Film+Festival+Alabama" target="_blank" rel="noopener">Learn More →</a>
+        </div>
+
+        <div class="card">
+            <h3>Rocket City Short Film Festival</h3>
+            <a href="https://www.google.com/search?q=Rocket+City+Short+Film+Festival" target="_blank" rel="noopener">Learn More →</a>
+        </div>
+
+        <div class="card">
+            <h3>Southern Fried Film Festival</h3>
+            <a href="https://www.google.com/search?q=Southern+Fried+Film+Festival+Alabama" target="_blank" rel="noopener">Learn More →</a>
+        </div>
+
+        <div class="card">
+            <h3>Sidewalk Film Festival</h3>
+            <p style="font-size:.85rem;color:#64748b;margin-bottom:1rem;">29th Annual</p>
+            <a href="https://sidewalkfest.com/" target="_blank" rel="noopener">Visit Website →</a>
+        </div>
+
+        <div class="card">
+            <h3>Mobile Animation Film Festival (MAFF)</h3>
+            <a href="https://www.google.com/search?q=Mobile+Animation+Film+Festival" target="_blank" rel="noopener">Learn More →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- STUDIOS -->
+
+<section class="section" id="studios">
+    <h2>Production Studios</h2>
+    <p class="section-description">
+        Film, video, and production companies in Alabama.
+    </p>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>Eleven Productions</h3>
+        </div>
+
+        <div class="card">
+            <h3>IronSpark Studios</h3>
+        </div>
+
+        <div class="card">
+            <h3>Cypress Moon Productions Inc.</h3>
+        </div>
+
+        <div class="card">
+            <h3>Down In Front Productions, LLC</h3>
+        </div>
+
+        <div class="card">
+            <h3>Gulf Coast Studios</h3>
+        </div>
+
+        <div class="card">
+            <h3>Cam Video Productions</h3>
+        </div>
+
+        <div class="card">
+            <h3>Red Sky Studios</h3>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    Alabama Film Resources
+</footer>
+
+</body>
+</html>
